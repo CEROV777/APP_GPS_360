@@ -1,21 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
+    <!-- Paleta Principal Azul Petróleo & Esmeralda v2.0 -->
+    <color name="primary">#0F4C81</color>
+    <color name="primary_dark">#093154</color>
+    <color name="primary_light">#4A89DC</color>
+    <color name="accent">#00BFA5</color>
 
-    <!-- Paleta principal -->
-    <color name="primary">#1565C0</color>
-    <color name="primary_dark">#0D47A1</color>
-    <color name="primary_light">#42A5F5</color>
-    <color name="accent">#00ACC1</color>
-
-    <color name="background">#F5F7FA</color>
+    <!-- Fondos y Superficies -->
+    <color name="background">#F0F4F8</color>
     <color name="surface">#FFFFFF</color>
-    <color name="text_primary">#212121</color>
-    <color name="text_secondary">#757575</color>
-    <color name="divider">#E0E0E0</color>
 
-    <!-- Aviso / warning -->
-    <color name="warning_bg">#FFF8E1</color>
-    <color name="warning_text">#F57F17</color>
+    <!-- Tipografía -->
+    <color name="text_primary">#1E293B</color>
+    <color name="text_secondary">#64748B</color>
+
+    <!-- Estados -->
+    <color name="success">#2E7D32</color>
+    <color name="warning">#F9A825</color>
+    <color name="white">#FFFFFF</color>
+    <color name="divider">#CBD5E1</color>
 </resources>
