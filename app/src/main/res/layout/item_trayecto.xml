@@ -18,6 +18,14 @@
         android:gravity="center_vertical"
         android:padding="16dp">
 
+        <ImageView
+            android:id="@+id/imgIconoRuta"
+            android:layout_width="38dp"
+            android:layout_height="38dp"
+            android:layout_marginEnd="12dp"
+            android:src="@android:drawable/ic_dialog_map"
+            app:tint="@color/primary" />
+
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
@@ -35,12 +43,19 @@
 
             <TextView
                 android:id="@+id/tvDetalle"
-                android:layout_width="match_parent"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
-                android:textColor="@color/text_secondary"
+                android:background="@color/background"
+                android:paddingStart="10dp"
+                android:paddingEnd="10dp"
+                android:paddingTop="4dp"
+                android:paddingBottom="4dp"
+                android:textColor="@color/primary"
                 android:textSize="14sp"
+                android:textStyle="bold"
                 tools:text="12 puntos · 3.2 km" />
+
         </LinearLayout>
 
         <ImageButton
@@ -51,6 +66,7 @@
             android:contentDescription="Eliminar trayecto"
             android:src="@android:drawable/ic_menu_delete"
             app:tint="#E53935" />
+
     </LinearLayout>
 
 </com.google.android.material.card.MaterialCardView>
