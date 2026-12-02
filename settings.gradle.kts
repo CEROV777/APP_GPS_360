@@ -22,6 +22,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "APP_GPS_360"
+rootProject.name = "Actividad1"
 include(":app")
  
