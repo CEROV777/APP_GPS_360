@@ -2,7 +2,10 @@ package mx.uth.edu.app_gps_360;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.view.View;
+import android.widget.EditText;
 import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -32,6 +35,10 @@ public class ListaTrayectosActivity extends AppCompatActivity {
     private ProgressBar progress;
     private TextView tvMensaje;
     private TextView tvContadorTotal;
+    private EditText etBuscarTrayecto;
+
+    private TrayectoAdapter adapter;
+
     private String usuario;
 
     @Override
@@ -43,16 +50,50 @@ public class ListaTrayectosActivity extends AppCompatActivity {
         progress = findViewById(R.id.progress);
         tvMensaje = findViewById(R.id.tvMensaje);
         tvContadorTotal = findViewById(R.id.tvContadorTotal);
+        etBuscarTrayecto = findViewById(R.id.etBuscarTrayecto);
 
         rvTrayectos.setLayoutManager(new LinearLayoutManager(this));
+
         rvTrayectos.addItemDecoration(
-                new DividerItemDecoration(this, DividerItemDecoration.VERTICAL));
+                new DividerItemDecoration(this, DividerItemDecoration.VERTICAL)
+        );
 
         usuario = getIntent().getStringExtra("usuario");
 
         if (usuario == null || usuario.trim().isEmpty()) {
             usuario = "invitado";
         }
+
+        // Buscador en tiempo real
+        etBuscarTrayecto.addTextChangedListener(new TextWatcher() {
+
+            @Override
+            public void beforeTextChanged(
+                    CharSequence s,
+                    int start,
+                    int count,
+                    int after) {
+            }
+
+            @Override
+            public void onTextChanged(
+                    CharSequence s,
+                    int start,
+                    int before,
+                    int count) {
+
+                if (adapter != null) {
+
+                    adapter.filtrar(s.toString());
+
+                    actualizarVistaBusqueda(s.toString());
+                }
+            }
+
+            @Override
+            public void afterTextChanged(Editable s) {
+            }
+        });
 
         cargarTrayectos();
     }
@@ -84,15 +125,7 @@ public class ListaTrayectosActivity extends AppCompatActivity {
 
                             List<Trayecto> lista = body.getTrayecto();
 
-                            // Actualizar contador total de trayectos
-                            tvContadorTotal.setText(
-                                    "Total: " + lista.size()
-                                            + " trayectos registrados"
-                            );
-
-                            rvTrayectos.setVisibility(View.VISIBLE);
-
-                            rvTrayectos.setAdapter(new TrayectoAdapter(
+                            adapter = new TrayectoAdapter(
                                     lista,
                                     new TrayectoAdapter.OnTrayectoClickListener() {
 
@@ -106,113 +139,30 @@ public class ListaTrayectosActivity extends AppCompatActivity {
                                                 Trayecto trayecto,
                                                 int position) {
 
-                                            new AlertDialog.Builder(
-                                                    ListaTrayectosActivity.this)
-
-                                                    .setTitle("Eliminar trayecto")
-
-                                                    .setMessage(
-                                                            "¿Seguro que quieres eliminar \""
-                                                                    + trayecto.getNombre()
-                                                                    + "\"?\nNo se borrará de la base de datos, solo dejará de mostrarse."
-                                                    )
-
-                                                    .setPositiveButton(
-                                                            "Eliminar",
-                                                            (dialog, which) -> {
-
-                                                                progress.setVisibility(View.VISIBLE);
-
-                                                                WebApiAdapter.getApiService()
-                                                                        .eliminarTrayecto(
-                                                                                usuario,
-                                                                                trayecto.getNombre()
-                                                                        )
-                                                                        .enqueue(new Callback<EliminarTrayectoResponse>() {
-
-                                                                            @Override
-                                                                            public void onResponse(
-                                                                                    @NonNull Call<EliminarTrayectoResponse> call,
-                                                                                    @NonNull Response<EliminarTrayectoResponse> response) {
-
-                                                                                progress.setVisibility(View.GONE);
-
-                                                                                EliminarTrayectoResponse body = response.body();
-
-                                                                                if (response.isSuccessful()
-                                                                                        && body != null
-                                                                                        && body.isEliminado()) {
-
-                                                                                    TrayectoAdapter adapter =
-                                                                                            (TrayectoAdapter) rvTrayectos.getAdapter();
-
-                                                                                    if (adapter != null) {
-
-                                                                                        adapter.removeItem(position);
-
-                                                                                        // Actualizar contador después de eliminar
-                                                                                        tvContadorTotal.setText(
-                                                                                                "Total: " + adapter.getItemCount()
-                                                                                                        + " trayectos registrados"
-                                                                                        );
-
-                                                                                        if (adapter.getItemCount() == 0) {
-                                                                                            mostrarMensaje(
-                                                                                                    "Aún no tienes trayectos registrados"
-                                                                                            );
-                                                                                        }
-                                                                                    }
-
-                                                                                    Toast.makeText(
-                                                                                            ListaTrayectosActivity.this,
-                                                                                            "Trayecto eliminado",
-                                                                                            Toast.LENGTH_SHORT
-                                                                                    ).show();
-
-                                                                                } else {
-
-                                                                                    String msg = (body != null)
-                                                                                            ? body.getMensaje()
-                                                                                            : "No se pudo eliminar";
-
-                                                                                    Toast.makeText(
-                                                                                            ListaTrayectosActivity.this,
-                                                                                            msg,
-                                                                                            Toast.LENGTH_SHORT
-                                                                                    ).show();
-                                                                                }
-                                                                            }
-
-                                                                            @Override
-                                                                            public void onFailure(
-                                                                                    @NonNull Call<EliminarTrayectoResponse> call,
-                                                                                    @NonNull Throwable t) {
-
-                                                                                progress.setVisibility(View.GONE);
-
-                                                                                Toast.makeText(
-                                                                                        ListaTrayectosActivity.this,
-                                                                                        "Error de red: " + t.getMessage(),
-                                                                                        Toast.LENGTH_SHORT
-                                                                                ).show();
-                                                                            }
-                                                                        });
-                                                            })
-
-                                                    .setNegativeButton("Cancelar", null)
-                                                    .show();
+                                            confirmarEliminacion(trayecto, position);
                                         }
                                     }
-                            ));
+                            );
+
+                            rvTrayectos.setAdapter(adapter);
+
+                            actualizarContador();
+
+                            adapter.filtrar(etBuscarTrayecto.getText().toString());
+
+                            actualizarVistaBusqueda(
+                                    etBuscarTrayecto.getText().toString()
+                            );
 
                         } else {
 
-                            // No hay trayectos registrados
                             tvContadorTotal.setText(
                                     "Total: 0 trayectos registrados"
                             );
 
-                            mostrarMensaje("Aún no tienes trayectos registrados");
+                            mostrarMensaje(
+                                    "Aún no tienes trayectos registrados"
+                            );
                         }
                     }
 
@@ -228,9 +178,133 @@ public class ListaTrayectosActivity extends AppCompatActivity {
                                 : "Error desconocido";
 
                         mostrarMensaje("Error: " + error);
+
                         t.printStackTrace();
                     }
                 });
+    }
+
+    // Confirmar eliminación del trayecto
+    private void confirmarEliminacion(Trayecto trayecto, int position) {
+
+        new AlertDialog.Builder(this)
+
+                .setTitle("Eliminar trayecto")
+
+                .setMessage(
+                        "¿Seguro que quieres eliminar \""
+                                + trayecto.getNombre()
+                                + "\"?\nNo se borrará de la base de datos, solo dejará de mostrarse."
+                )
+
+                .setPositiveButton("Eliminar", (dialog, which) -> {
+
+                    progress.setVisibility(View.VISIBLE);
+
+                    WebApiAdapter.getApiService()
+                            .eliminarTrayecto(
+                                    usuario,
+                                    trayecto.getNombre()
+                            )
+                            .enqueue(new Callback<EliminarTrayectoResponse>() {
+
+                                @Override
+                                public void onResponse(
+                                        @NonNull Call<EliminarTrayectoResponse> call,
+                                        @NonNull Response<EliminarTrayectoResponse> response) {
+
+                                    progress.setVisibility(View.GONE);
+
+                                    EliminarTrayectoResponse body = response.body();
+
+                                    if (response.isSuccessful()
+                                            && body != null
+                                            && body.isEliminado()) {
+
+                                        if (adapter != null) {
+
+                                            adapter.removeItem(position);
+
+                                            actualizarContador();
+
+                                            actualizarVistaBusqueda(
+                                                    etBuscarTrayecto.getText().toString()
+                                            );
+                                        }
+
+                                        Toast.makeText(
+                                                ListaTrayectosActivity.this,
+                                                "Trayecto eliminado",
+                                                Toast.LENGTH_SHORT
+                                        ).show();
+
+                                    } else {
+
+                                        String msg = (body != null)
+                                                ? body.getMensaje()
+                                                : "No se pudo eliminar";
+
+                                        Toast.makeText(
+                                                ListaTrayectosActivity.this,
+                                                msg,
+                                                Toast.LENGTH_SHORT
+                                        ).show();
+                                    }
+                                }
+
+                                @Override
+                                public void onFailure(
+                                        @NonNull Call<EliminarTrayectoResponse> call,
+                                        @NonNull Throwable t) {
+
+                                    progress.setVisibility(View.GONE);
+
+                                    Toast.makeText(
+                                            ListaTrayectosActivity.this,
+                                            "Error de red: " + t.getMessage(),
+                                            Toast.LENGTH_SHORT
+                                    ).show();
+                                }
+                            });
+                })
+
+                .setNegativeButton("Cancelar", null)
+
+                .show();
+    }
+
+    // Actualizar contador de trayectos
+    private void actualizarContador() {
+
+        if (adapter != null) {
+
+            tvContadorTotal.setText(
+                    "Total: " + adapter.getTotalCount()
+                            + " trayectos registrados"
+            );
+        }
+    }
+
+    // Actualizar la vista dependiendo del resultado de búsqueda
+    private void actualizarVistaBusqueda(String texto) {
+
+        if (adapter == null) {
+            return;
+        }
+
+        if (adapter.getTotalCount() == 0) {
+
+            mostrarMensaje("Aún no tienes trayectos registrados");
+
+        } else if (adapter.getItemCount() == 0) {
+
+            mostrarMensaje("No se encontraron trayectos con ese nombre");
+
+        } else {
+
+            tvMensaje.setVisibility(View.GONE);
+            rvTrayectos.setVisibility(View.VISIBLE);
+        }
     }
 
     private void mostrarMensaje(String texto) {
@@ -240,6 +314,7 @@ public class ListaTrayectosActivity extends AppCompatActivity {
         rvTrayectos.setVisibility(View.GONE);
     }
 
+    // Abrir el trayecto seleccionado
     private void abrirTrayecto(Trayecto trayecto) {
 
         Intent i = new Intent(this, TrayectoMainActivity.class);

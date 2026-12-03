@@ -25,7 +25,6 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <!-- Contador total de trayectos -->
     <TextView
         android:id="@+id/tvContadorTotal"
         android:layout_width="wrap_content"
@@ -40,6 +39,25 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/tvTitulo" />
 
+    <!-- Buscador de trayectos -->
+    <EditText
+        android:id="@+id/etBuscarTrayecto"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginBottom="8dp"
+        android:background="@android:drawable/edit_text"
+        android:hint="Buscar trayecto..."
+        android:inputType="text"
+        android:padding="12dp"
+        android:singleLine="true"
+        android:textSize="14sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvContadorTotal" />
+
     <ProgressBar
         android:id="@+id/progress"
         android:layout_width="wrap_content"
@@ -48,7 +66,7 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/tvContadorTotal" />
+        app:layout_constraintTop_toBottomOf="@id/etBuscarTrayecto" />
 
     <TextView
         android:id="@+id/tvMensaje"
@@ -62,7 +80,7 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/tvContadorTotal"
+        app:layout_constraintTop_toBottomOf="@id/etBuscarTrayecto"
         app:layout_constraintVertical_bias="0.3"
         tools:text="No hay trayectos registrados"
         tools:visibility="visible" />
@@ -76,7 +94,7 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/tvContadorTotal"
+        app:layout_constraintTop_toBottomOf="@id/etBuscarTrayecto"
         tools:listitem="@layout/item_trayecto" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
