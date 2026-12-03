@@ -48,6 +48,7 @@ public class TrayectoActivity extends AppCompatActivity {
     private Button btnPausar;
     private TextView tvEstado;
     private TextView tvUltmimaCoordenada;
+    private TextView tvDistancia;
     private Chronometer cronometro;
 
     private FusedLocationProviderClient clienteUbicacion;
@@ -57,6 +58,8 @@ public class TrayectoActivity extends AppCompatActivity {
     private boolean capturando = false;
     private boolean pausado = false;
     private long tiempoDetenido = 0L;
+    private double distanciaTotalMetros = 0.0;
+    private Location ubicacionAnterior = null;
     private int puntosEnviados = 0;
     private String usuario;
     private String trayecto;
@@ -101,11 +104,14 @@ public class TrayectoActivity extends AppCompatActivity {
         capturando = true;
         pausado = false;
         tiempoDetenido = 0L;
+        distanciaTotalMetros = 0.0;
+        ubicacionAnterior = null;
         puntosEnviados = 0;
         etTrayecto.setEnabled(false);
         btnCaptura.setText("Detener Captura");
         btnPausar.setText("Pausar");
         btnPausar.setVisibility(View.VISIBLE);
+        tvDistancia.setText("0 m");
         tvEstado.setText("Capturando... esperando la primera coordenada");
 
         cronometro.setBase(SystemClock.elapsedRealtime());
@@ -123,6 +129,7 @@ public class TrayectoActivity extends AppCompatActivity {
         capturando = false;
         pausado = false;
         tiempoDetenido = 0L;
+        ubicacionAnterior = null;
         etTrayecto.setEnabled(true);
         btnCaptura.setText("Iniciar captura");
         btnPausar.setVisibility(View.GONE);
@@ -144,6 +151,7 @@ public class TrayectoActivity extends AppCompatActivity {
             }
             tiempoDetenido = SystemClock.elapsedRealtime() - cronometro.getBase();
             cronometro.stop();
+            ubicacionAnterior = null;
             pausado = true;
             btnPausar.setText("Reanudar");
             tvEstado.setText("Captura en pausa. Puntos enviados: " + puntosEnviados);
@@ -159,6 +167,22 @@ public class TrayectoActivity extends AppCompatActivity {
             pausado = false;
             btnPausar.setText("Pausar");
             tvEstado.setText("Captura reanudada... puntos enviados: " + puntosEnviados);
+        }
+    }
+
+    private void actualizarDistancia(Location ubicacionActual) {
+        if (ubicacionAnterior != null) {
+            float tramo = ubicacionAnterior.distanceTo(ubicacionActual);
+            if (tramo >= 1.0f) {
+                distanciaTotalMetros += tramo;
+            }
+        }
+        ubicacionAnterior = ubicacionActual;
+
+        if (distanciaTotalMetros < 1000.0) {
+            tvDistancia.setText(String.format(Locale.US, "%.0f m", distanciaTotalMetros));
+        } else {
+            tvDistancia.setText(String.format(Locale.US, "%.2f km", distanciaTotalMetros / 1000.0));
         }
     }
 
@@ -205,6 +229,7 @@ public class TrayectoActivity extends AppCompatActivity {
         btnPausar = findViewById(R.id.btnPausar);
         tvEstado = findViewById(R.id.tvEstado);
         tvUltmimaCoordenada = findViewById(R.id.tvUltimaCoordenada);
+        tvDistancia = findViewById(R.id.tvDistancia);
         cronometro = findViewById(R.id.cronometro);
 
         usuario = getIntent().getStringExtra("usuario");
@@ -220,6 +245,7 @@ public class TrayectoActivity extends AppCompatActivity {
             public void onLocationResult(@NonNull LocationResult locationResult) {
                 Location ubicacion = locationResult.getLastLocation();
                 if (ubicacion != null) {
+                    actualizarDistancia(ubicacion);
                     enviarCoordenada(
                             ubicacion.getLatitude(),
                             ubicacion.getLongitude()
