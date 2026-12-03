@@ -150,4 +150,21 @@
         </LinearLayout>
     </com.google.android.material.card.MaterialCardView>
 
+    <!-- Botón Cerrar Sesión -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnCerrarSesion"
+        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:layout_marginTop="28dp"
+        android:text="Cerrar sesión"
+        android:textAllCaps="false"
+        android:textColor="#D32F2F"
+        android:textSize="15sp"
+        app:cornerRadius="12dp"
+        app:icon="@android:drawable/ic_lock_power_off"
+        app:iconTint="#D32F2F"
+        app:strokeColor="#D32F2F"
+        app:strokeWidth="1.5dp" />
+
 </LinearLayout>
