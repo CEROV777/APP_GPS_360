@@ -7,6 +7,7 @@ import android.location.Location;
 import android.os.Bundle;
 import android.os.Looper;
 import android.os.SystemClock;
+import android.view.View;
 import android.view.WindowManager;
 import android.widget.Button;
 import android.widget.Chronometer;
@@ -44,6 +45,7 @@ public class TrayectoActivity extends AppCompatActivity {
     private static final long INTERVALO_MS = 10000;
     private EditText etTrayecto;
     private Button btnCaptura;
+    private Button btnPausar;
     private TextView tvEstado;
     private TextView tvUltmimaCoordenada;
     private Chronometer cronometro;
@@ -53,6 +55,8 @@ public class TrayectoActivity extends AppCompatActivity {
 
     private LocationRequest locationRequest;
     private boolean capturando = false;
+    private boolean pausado = false;
+    private long tiempoDetenido = 0L;
     private int puntosEnviados = 0;
     private String usuario;
     private String trayecto;
@@ -66,7 +70,6 @@ public class TrayectoActivity extends AppCompatActivity {
                             iniciarCaptura();
                         } else {
                             Toast.makeText(this,
-
                                     "Se necesita el permiso de ubicación",
                                     Toast.LENGTH_LONG).show();
                         }
@@ -96,9 +99,13 @@ public class TrayectoActivity extends AppCompatActivity {
         }
 
         capturando = true;
+        pausado = false;
+        tiempoDetenido = 0L;
         puntosEnviados = 0;
         etTrayecto.setEnabled(false);
         btnCaptura.setText("Detener Captura");
+        btnPausar.setText("Pausar");
+        btnPausar.setVisibility(View.VISIBLE);
         tvEstado.setText("Capturando... esperando la primera coordenada");
 
         cronometro.setBase(SystemClock.elapsedRealtime());
@@ -114,13 +121,45 @@ public class TrayectoActivity extends AppCompatActivity {
         }
 
         capturando = false;
+        pausado = false;
+        tiempoDetenido = 0L;
         etTrayecto.setEnabled(true);
         btnCaptura.setText("Iniciar captura");
+        btnPausar.setVisibility(View.GONE);
         tvEstado.setText("Captura detenida. Puntos enviados: " + puntosEnviados);
 
         cronometro.stop();
 
         getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+    }
+
+    @SuppressLint("MissingPermission")
+    private void alternarPausaCaptura() {
+        if (!capturando) {
+            return;
+        }
+        if (!pausado) {
+            if (clienteUbicacion != null && locationCallback != null) {
+                clienteUbicacion.removeLocationUpdates(locationCallback);
+            }
+            tiempoDetenido = SystemClock.elapsedRealtime() - cronometro.getBase();
+            cronometro.stop();
+            pausado = true;
+            btnPausar.setText("Reanudar");
+            tvEstado.setText("Captura en pausa. Puntos enviados: " + puntosEnviados);
+        } else {
+            if (ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
+                    || ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED) {
+                if (clienteUbicacion != null && locationRequest != null && locationCallback != null) {
+                    clienteUbicacion.requestLocationUpdates(locationRequest, locationCallback, Looper.getMainLooper());
+                }
+            }
+            cronometro.setBase(SystemClock.elapsedRealtime() - tiempoDetenido);
+            cronometro.start();
+            pausado = false;
+            btnPausar.setText("Pausar");
+            tvEstado.setText("Captura reanudada... puntos enviados: " + puntosEnviados);
+        }
     }
 
     private void enviarCoordenada(double latitud, double longitud) {
@@ -163,6 +202,7 @@ public class TrayectoActivity extends AppCompatActivity {
         setContentView(R.layout.activity_trayecto);
         etTrayecto = findViewById(R.id.etTrayecto);
         btnCaptura = findViewById(R.id.btnCaptura);
+        btnPausar = findViewById(R.id.btnPausar);
         tvEstado = findViewById(R.id.tvEstado);
         tvUltmimaCoordenada = findViewById(R.id.tvUltimaCoordenada);
         cronometro = findViewById(R.id.cronometro);
@@ -195,6 +235,8 @@ public class TrayectoActivity extends AppCompatActivity {
                 validarYComenzar();
             }
         });
+
+        btnPausar.setOnClickListener(v -> alternarPausaCaptura());
 
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override
