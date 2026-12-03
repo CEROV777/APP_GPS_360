@@ -3,19 +3,11 @@ package mx.uth.edu.app_gps_360;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.view.View;
-import android.widget.AdapterView;
-import android.widget.ArrayAdapter;
-import android.widget.ListView;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
 
 public class MenuPrincipalActivity extends AppCompatActivity {
-
-    private ListView listaTrayectos;
-    private String[] elementos;
-    private String usuario;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -32,63 +24,36 @@ public class MenuPrincipalActivity extends AppCompatActivity {
             tvBienvenidaUsuario.setText("Hola, Explorador 👋");
         }
 
-        // Obtener el usuario para enviarlo a las siguientes actividades
-        usuario = getIntent().getStringExtra("usuario");
+        // Obtener las tarjetas del menú
+        com.google.android.material.card.MaterialCardView cardCapturar =
+                findViewById(R.id.cardCapturar);
 
-        if (usuario == null || usuario.trim().isEmpty()) {
-            usuario = "invitado";
-        }
+        com.google.android.material.card.MaterialCardView cardLista =
+                findViewById(R.id.cardLista);
 
-        // Obtener el ListView
-        listaTrayectos = findViewById(R.id.lista_menu);
+        // Obtener el usuario activo
+        String usuario = getIntent().getStringExtra("usuario");
 
-        // Opciones del menú
-        elementos = new String[]{
-                "Capturar Trayectos",
-                "Lista de Trayectos"
-        };
+        // Evento para capturar un nuevo trayecto
+        cardCapturar.setOnClickListener(v -> {
+            Intent i = new Intent(
+                    MenuPrincipalActivity.this,
+                    TrayectoActivity.class
+            );
 
-        // Crear el adaptador
-        ArrayAdapter<String> adaptador = new ArrayAdapter<>(
-                this,
-                android.R.layout.simple_list_item_1,
-                elementos
-        );
+            i.putExtra("usuario", usuario);
+            startActivity(i);
+        });
 
-        listaTrayectos.setAdapter(adaptador);
+        // Evento para consultar el historial de trayectos
+        cardLista.setOnClickListener(v -> {
+            Intent i = new Intent(
+                    MenuPrincipalActivity.this,
+                    ListaTrayectosActivity.class
+            );
 
-        // Configurar los eventos de clic
-        listaTrayectos.setOnItemClickListener(new AdapterView.OnItemClickListener() {
-            @Override
-            public void onItemClick(
-                    AdapterView<?> adapterView,
-                    View view,
-                    int i,
-                    long l) {
-
-                Intent ii = null;
-
-                switch (i) {
-                    case 0:
-                        ii = new Intent(
-                                MenuPrincipalActivity.this,
-                                TrayectoActivity.class
-                        );
-                        break;
-
-                    case 1:
-                        ii = new Intent(
-                                MenuPrincipalActivity.this,
-                                ListaTrayectosActivity.class
-                        );
-                        break;
-                }
-
-                if (ii != null) {
-                    ii.putExtra("usuario", usuario);
-                    startActivity(ii);
-                }
-            }
+            i.putExtra("usuario", usuario);
+            startActivity(i);
         });
     }
 }
