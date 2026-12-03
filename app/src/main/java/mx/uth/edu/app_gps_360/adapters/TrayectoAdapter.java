@@ -56,9 +56,11 @@ public class TrayectoAdapter extends RecyclerView.Adapter<TrayectoAdapter.Trayec
         holder.tvNombre.setText(t.getNombre());
 
         String detalle = t.getPuntos() + " punto(s)";
-        if (t.getCreado_en() != null) {
-            detalle += "  •  " + t.getCreado_en();
+
+        if (t.getCreado_en() != null && !t.getCreado_en().trim().isEmpty()) {
+            detalle += "  •  " + formatearFecha(t.getCreado_en());
         }
+
         holder.tvDetalle.setText(detalle);
 
         holder.itemView.setOnClickListener(v -> {
@@ -83,6 +85,31 @@ public class TrayectoAdapter extends RecyclerView.Adapter<TrayectoAdapter.Trayec
         if (position >= 0 && position < trayectos.size()) {
             trayectos.remove(position);
             notifyItemRemoved(position);
+        }
+    }
+
+    private String formatearFecha(String fechaRaw) {
+        if (fechaRaw == null || fechaRaw.trim().isEmpty()) {
+            return "Sin fecha";
+        }
+
+        try {
+            java.text.SimpleDateFormat entrada =
+                    new java.text.SimpleDateFormat(
+                            "yyyy-MM-dd HH:mm:ss",
+                            java.util.Locale.getDefault());
+
+            java.text.SimpleDateFormat salida =
+                    new java.text.SimpleDateFormat(
+                            "dd MMM yyyy · hh:mm a",
+                            new java.util.Locale("es", "MX"));
+
+            java.util.Date fecha = entrada.parse(fechaRaw);
+
+            return (fecha != null) ? salida.format(fecha) : fechaRaw;
+
+        } catch (Exception e) {
+            return fechaRaw;
         }
     }
 }
