@@ -12,7 +12,7 @@ Aplicación móvil nativa para Android (`mx.uth.edu.app_gps_360`) diseñada para
 | :-: |:---------------------------------|:----------------------| :--- |
 | 1 | `[Nombre completo Integrante 1]` | `[@usuario_github_1]` | Configuración Base, Identidad Visual y Soporte Modo Oscuro |
 | 2 | `[Nombre completo Integrante 2]` | `[@usuario_github_2]` | Módulo Login con Indicador de Carga y Pantalla de Bienvenida |
-| 3 | `[Nombre completo Integrante 3]` | `[@usuario_github_3]` | Menú Principal Moderno con Tarjetas y Cierre de Sesión |
+| 3 | `[Angel Isai RAmirez Perez]`     | `[3525130530-svg]`    | Menú Principal Moderno con Tarjetas y Cierre de Sesión |
 | 4 | `[Nombre completo Integrante 4]` | `[@usuario_github_4]` | Captura GPS en Tiempo Real (Cronómetro, Pausa y Distancia) |
 | 5 | `[Yuleisy Ramirez Gonzalez]`     | `[yulyram]`           | Historial de Trayectos, Formato de Fecha y Buscador en Vivo |
 | 6 | `[Nombre completo Integrante 6]` | `[@usuario_github_6]` | Visualización Avanzada de Mapa (Marcadores, Distancia km y Centrado) |
