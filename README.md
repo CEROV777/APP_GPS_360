@@ -6,15 +6,14 @@ Aplicación móvil nativa para Android (`mx.uth.edu.app_gps_360`) diseñada para
 
 ## 👥 Integrantes del Equipo y Módulos Desarrollados
 
-> **INSTRUCCIÓN PARA TI:** Reemplaza los textos entre corchetes `[Nombre completo ...]` y `[@usuario...]` con los nombres reales y usuarios de GitHub de los 6 integrantes de tu equipo.
 
 | # | Integrante                       | Usuario en GitHub     | Módulo Asignado |
 | :-: |:---------------------------------|:----------------------| :--- |
-| 1 | `[Nombre completo Integrante 1]` | `[@usuario_github_1]` | Configuración Base, Identidad Visual y Soporte Modo Oscuro |
-| 2 | `[Nombre completo Integrante 2]` | `[@usuario_github_2]` | Módulo Login con Indicador de Carga y Pantalla de Bienvenida |
-| 3 | `[Angel Isai RAmirez Perez]`     | `[3525130530-svg]`    | Menú Principal Moderno con Tarjetas y Cierre de Sesión |
-| 4 | `[Nombre completo Integrante 4]` | `[@usuario_github_4]` | Captura GPS en Tiempo Real (Cronómetro, Pausa y Distancia) |
-| 5 | `[Yuleisy Ramirez Gonzalez]`     | `[yulyram]`           | Historial de Trayectos, Formato de Fecha y Buscador en Vivo |
+| 1 | `Valentin Cedeño Rodriguez`      | `CEROV777`            | Configuración Base, Identidad Visual y Soporte Modo Oscuro |
+| 2 | `Rey David Torres Lara`          | `reydavid33`          | Módulo Login con Indicador de Carga y Pantalla de Bienvenida |
+| 3 | `Angel Isai RAmirez Perez`       | `3525130530-svg`      | Menú Principal Moderno con Tarjetas y Cierre de Sesión |
+| 4 | `Benjamin Miguel Sanchez`        | `BenjaminJus`         | Captura GPS en Tiempo Real (Cronómetro, Pausa y Distancia) |
+| 5 | `Yuleisy Ramirez Gonzalez`       | `yulyram`             | Historial de Trayectos, Formato de Fecha y Buscador en Vivo |
 | 6 | `[Nombre completo Integrante 6]` | `[@usuario_github_6]` | Visualización Avanzada de Mapa (Marcadores, Distancia km y Centrado) |
 
 ---
@@ -36,24 +35,20 @@ Aplicación móvil nativa para Android (`mx.uth.edu.app_gps_360`) diseñada para
 
 ### 1. Pantalla de Inicio de Sesión (Login)
 * **Archivo requerido:** `capturas/01_login.png` *(Muestra el logo GPS 360 y el formulario de acceso)*
-![Pantalla de Login](capturas/01_login.png)
+![Pantalla de Login](capturas/01_login.png.jpeg)
 
-### 2. Pantalla de Bienvenida / Perfil
-* **Archivo requerido:** `capturas/02_bienvenida.png` *(Muestra la tarjeta de perfil y el botón "Ir al Menú Principal")*
-![Pantalla de Bienvenida](capturas/02_bienvenida.png)
-
-### 3. Menú Principal Moderno
+### 2. Menú Principal Moderno
 * **Archivo requerido:** `capturas/03_menu_principal.png` *(Muestra el saludo con el usuario, las tarjetas y el botón Cerrar sesión)*
-![Menú Principal](capturas/03_menu_principal.png)
+![Menú Principal](capturas/02_menu_principal.png.jpeg)
 
-### 4. Captura GPS en Tiempo Real
+### 3. Captura GPS en Tiempo Real
 * **Archivo requerido:** `capturas/04_captura_gps.png` *(Muestra el cronómetro corriendo, botón Pausar/Reanudar y distancia en vivo)*
-![Captura GPS](capturas/04_captura_gps.png)
+![Captura GPS](capturas/03_captura_gps.png.jpeg)
 
-### 5. Historial y Buscador de Trayectos
+### 4. Historial y Buscador de Trayectos
 * **Archivo requerido:** `capturas/05_historial.png` *(Muestra el buscador superior, el contador total y las tarjetas con fecha legible)*
-![Historial de Trayectos](capturas/05_historial.png)
+![Historial de Trayectos](capturas/04_historial.png.jpeg)
 
-### 6. Visualización de Ruta en el Mapa
+### 5. Visualización de Ruta en el Mapa
 * **Archivo requerido:** `capturas/06_mapa_ruta.png` *(Muestra los marcadores Inicio/Fin, distancia total en km y botón flotante para centrar)*
-![Mapa de Ruta](capturas/06_mapa_ruta.png)
+![Mapa de Ruta](capturas/05_mapa_ruta.png.jpeg)
