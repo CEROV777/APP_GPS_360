@@ -27,7 +27,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="4dp"
         android:text="Hola, Usuario 👋"
-        android:textColor="#E0F2FE"
+        android:textColor="#1E293B"
         android:textSize="16sp"
         android:textStyle="bold" />
 
