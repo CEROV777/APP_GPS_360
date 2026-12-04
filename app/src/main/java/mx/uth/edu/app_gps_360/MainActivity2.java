@@ -1,5 +1,6 @@
 package mx.uth.edu.app_gps_360;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.widget.TextView;
 
@@ -34,5 +35,13 @@ public class MainActivity2 extends AppCompatActivity {
             ((TextView) findViewById(R.id.txtEmail)).setText("Correo: " + usuario.getCorreoElectronico());
             ((TextView) findViewById(R.id.txtPerfil)).setText("Id de perfil: " + usuario.getIdPerfil());
         }
+
+        com.google.android.material.button.MaterialButton btnContinuarMenu = findViewById(R.id.btnContinuarMenu);
+        btnContinuarMenu.setOnClickListener(v -> {
+            Intent intentMenu = new Intent(MainActivity2.this, MenuPrincipalActivity.class);
+            intentMenu.putExtra("usuario", usuario); // Envía el usuario recibido del Login
+            startActivity(intentMenu);
+        });
+
     }
 }

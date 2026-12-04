@@ -3,7 +3,9 @@ package mx.uth.edu.app_gps_360;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
+import android.widget.Button;
 import android.widget.EditText;
+import android.widget.ProgressBar;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
@@ -22,6 +24,8 @@ public class MainActivity extends AppCompatActivity implements Callback<AccesoRe
 
     public EditText valorUser;
     public EditText valorPassword;
+    private ProgressBar progressLogin;
+    private Button btnEntrar;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -36,6 +40,9 @@ public class MainActivity extends AppCompatActivity implements Callback<AccesoRe
 
         valorUser = findViewById(R.id.valorUser);
         valorPassword = findViewById(R.id.valorPassword);
+
+        progressLogin = findViewById(R.id.progressLogin);
+        btnEntrar = findViewById(R.id.btnLogin);
     }
 
     public void validaAcceso(View v) {
@@ -49,12 +56,18 @@ public class MainActivity extends AppCompatActivity implements Callback<AccesoRe
             return;
         }
 
+        progressLogin.setVisibility(View.VISIBLE);
+        btnEntrar.setEnabled(false); // Evita doble clic mientras carga
+
         Call<AccesoResponse> call = WebApiAdapter.getApiService().validaAcceso(u, p);
         call.enqueue(this);
     }
 
     @Override
     public void onResponse(Call<AccesoResponse> call, Response<AccesoResponse> response) {
+        progressLogin.setVisibility(View.GONE);
+        btnEntrar.setEnabled(true);
+
         if (response.isSuccessful() && response.body() != null) {
             AccesoResponse respuesta = response.body();
 
@@ -74,6 +87,9 @@ public class MainActivity extends AppCompatActivity implements Callback<AccesoRe
 
     @Override
     public void onFailure(Call<AccesoResponse> call, Throwable t) {
+        progressLogin.setVisibility(View.GONE);
+        btnEntrar.setEnabled(true);
+
         Toast.makeText(this, "No se pudo conectar con el servidor", Toast.LENGTH_LONG).show();
     }
 }
