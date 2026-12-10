@@ -8,7 +8,7 @@ import retrofit2.converter.gson.GsonConverterFactory;
 public class WebApiAdapter {
 
     private static WebApiService API_SERVICE;
-    private static final String BASE_URL = "https://valentincedeno1790557011003.0380020.misitiohostgator.com/ws_app/ws/";
+    private static final String BASE_URL = "https://benmigsan.com/ws_app_restful/ws/";
     public static WebApiService getApiService() {
 
         HttpLoggingInterceptor logging = new HttpLoggingInterceptor();

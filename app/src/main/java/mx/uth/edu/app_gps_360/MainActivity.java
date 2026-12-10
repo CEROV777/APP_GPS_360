@@ -57,7 +57,7 @@ public class MainActivity extends AppCompatActivity implements Callback<AccesoRe
         }
 
         progressLogin.setVisibility(View.VISIBLE);
-        btnEntrar.setEnabled(false); // Evita doble clic mientras carga
+        btnEntrar.setEnabled(false);
 
         Call<AccesoResponse> call = WebApiAdapter.getApiService().validaAcceso(u, p);
         call.enqueue(this);
@@ -72,7 +72,6 @@ public class MainActivity extends AppCompatActivity implements Callback<AccesoRe
             AccesoResponse respuesta = response.body();
 
             if (respuesta.isAcceso()) {
-                // Aquí se manda a la pantalla de trayecto
                 Intent i = new Intent(this, MenuPrincipalActivity.class);
                 i.putExtra("usuario", respuesta.getUsername());
                 startActivity(i);

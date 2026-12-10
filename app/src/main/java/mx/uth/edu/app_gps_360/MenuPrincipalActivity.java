@@ -1,4 +1,3 @@
-
 package mx.uth.edu.app_gps_360;
 
 import android.content.Intent;
@@ -30,6 +29,9 @@ public class MenuPrincipalActivity extends AppCompatActivity {
 
         com.google.android.material.card.MaterialCardView cardLista =
                 findViewById(R.id.cardLista);
+
+        com.google.android.material.card.MaterialCardView cardContador =
+                findViewById(R.id.cardContador);
 
         // Botón cerrar sesión
         com.google.android.material.button.MaterialButton btnCerrarSesion =
@@ -73,5 +75,16 @@ public class MenuPrincipalActivity extends AppCompatActivity {
             i.putExtra("usuario", usuario);
             startActivity(i);
         });
+
+        // Evento para abrir la práctica del contador
+        if (cardContador != null) {
+            cardContador.setOnClickListener(v -> {
+                Intent i = new Intent(
+                        MenuPrincipalActivity.this,
+                        ContadorActivity.class
+                );
+                startActivity(i);
+            });
+        }
     }
 }

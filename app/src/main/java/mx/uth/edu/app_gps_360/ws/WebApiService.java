@@ -11,12 +11,12 @@ import retrofit2.http.Query;
 
 public interface WebApiService {
 
-    @GET("acceso.php")
+    @GET("login.php")
     Call<AccesoResponse> validaAcceso(
             @Query("username") String username,
             @Query("password") String password);
 
-    @GET("guardar_coordenadas.php")
+    @GET("guardar_coordenada.php")
     Call<CoordenadaResponse> guardarCoordenada(
             @Query("usuario") String usuario,
             @Query("trayecto") String trayecto,
