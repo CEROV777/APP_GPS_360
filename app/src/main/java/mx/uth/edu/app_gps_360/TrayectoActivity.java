@@ -206,11 +206,8 @@ public class TrayectoActivity extends AppCompatActivity {
 
         // Escucha los avisos del servicio (cada punto que llega).
         IntentFilter filtro = new IntentFilter(CapturaService.ACCION_ACTUALIZACION);
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            registerReceiver(receptorActualizacion, filtro, Context.RECEIVER_NOT_EXPORTED);
-        } else {
-            registerReceiver(receptorActualizacion, filtro);
-        }
+        ContextCompat.registerReceiver(this, receptorActualizacion, filtro,
+                ContextCompat.RECEIVER_NOT_EXPORTED);
 
         // Si el servicio ya está corriendo (volviste a la pantalla), muestra su estado.
         if (CapturaService.enEjecucion) {
