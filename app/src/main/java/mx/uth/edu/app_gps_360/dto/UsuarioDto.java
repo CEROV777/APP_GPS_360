@@ -1,13 +1,24 @@
 package mx.uth.edu.app_gps_360.dto;
 
+import com.google.gson.annotations.SerializedName;
 import java.io.Serializable;
 
 public class UsuarioDto implements Serializable {
+    @SerializedName("user")
     private String username;
+
     private String nombre;
+
+    @SerializedName("apaterno")
     private String apellidoPaterno;
+
+    @SerializedName("amaterno")
     private String apellidoMaterno;
+
+    @SerializedName("email")
     private String correoElectronico;
+
+    @SerializedName("id_perfil")
     private int idPerfil;
 
     public String getUsername() { return username; }

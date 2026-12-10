@@ -80,7 +80,7 @@ public class MainActivity extends AppCompatActivity implements Callback<AccesoRe
                 Toast.makeText(this, "Usuario o contraseña incorrectos", Toast.LENGTH_LONG).show();
             }
         } else {
-            Toast.makeText(this, "Error en la respuesta del servidor", Toast.LENGTH_LONG).show();
+            Toast.makeText(this, "Error servidor (" + response.code() + "): " + response.message(), Toast.LENGTH_LONG).show();
         }
     }
 
@@ -89,6 +89,6 @@ public class MainActivity extends AppCompatActivity implements Callback<AccesoRe
         progressLogin.setVisibility(View.GONE);
         btnEntrar.setEnabled(true);
 
-        Toast.makeText(this, "No se pudo conectar con el servidor", Toast.LENGTH_LONG).show();
+        Toast.makeText(this, "Error de red: " + t.getLocalizedMessage(), Toast.LENGTH_LONG).show();
     }
 }

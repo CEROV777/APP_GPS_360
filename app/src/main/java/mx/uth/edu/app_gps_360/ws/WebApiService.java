@@ -13,8 +13,8 @@ public interface WebApiService {
 
     @GET("login.php")
     Call<AccesoResponse> validaAcceso(
-            @Query("username") String username,
-            @Query("password") String password);
+            @Query("user") String username,
+            @Query("pass") String password);
 
     @GET("guardar_coordenada.php")
     Call<CoordenadaResponse> guardarCoordenada(

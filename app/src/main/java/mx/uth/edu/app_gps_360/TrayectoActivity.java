@@ -125,7 +125,6 @@ public class TrayectoActivity extends AppCompatActivity {
             return;
         }
 
-
         Intent intent = new Intent(this, CapturaService.class);
         intent.putExtra("usuario", usuario);
         intent.putExtra("trayecto", trayecto);
@@ -143,9 +142,7 @@ public class TrayectoActivity extends AppCompatActivity {
         Toast.makeText(this, "Captura en segundo plano iniciada", Toast.LENGTH_SHORT).show();
     }
 
-    private void detenerSe
-
-    vicioCaptura() {
+    private void detenerServicioCaptura() {
         Intent intent = new Intent(this, CapturaService.class);
         stopService(intent);
 
